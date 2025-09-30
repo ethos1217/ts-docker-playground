@@ -1,0 +1,17 @@
+# Node.js関連
+node_modules/
+dist/
+*.log
+
+# TypeScriptコンパイル結果
+*.js
+*.js.map
+
+# Docker関連
+*.env
+.env.local
+
+# OS・エディタ系
+.DS_Store
+Thumbs.db
+.vscode/
