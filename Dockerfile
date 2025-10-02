@@ -1,14 +1,15 @@
 # Node.js公式イメージを使用
-FROM node:20
+FROM node:20-alpine
 
 # 作業ディレクトリを作成
 WORKDIR /app
 
-# TypeScriptをグローバルインストール
-RUN npm install -g typescript
+# 依存関係をインストール
+COPY ./frontend/package*.json ./
+RUN npm install
 
 # ホスト側のコードをコンテナにコピー
 COPY . .
 
-# デフォルトのコマンド（bashで入れるように）
-CMD [ "bash" ]
+# デフォルトのコマンド（npm run devを実行）
+CMD [ "npm", "run", "dev", "--", "--host", "0.0.0.0" ]
